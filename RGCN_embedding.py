@@ -190,8 +190,6 @@ def main():
     # change to path of optimuskg edges
     edges = pd.read_csv('/Users/vir/Downloads/optimuskg_edges.csv')
 
-    edges = edges.sample(frac=0.01, random_state=42)
-
     triples = list(edges[['x_id','relation', 'y_id']].itertuples(index=False, name=None))
     
     trainer = RGCNTrainer()
