@@ -22,7 +22,6 @@ class KGNode2Vec:
         if self.graph is None:
             raise ValueError("No graph loaded.")
         
-        # Create Node2Vec object
         node2vec = Node2Vec(
             self.graph,
             dimensions=self.dimensions,
@@ -70,7 +69,6 @@ class KGNode2Vec:
                 sim = cosine_similarity(target_embedding, embedding.reshape(1, -1))[0][0]
                 similarities.append((node, sim))
         
-        # Sort by similarity (descending)
         similarities.sort(key=lambda x: x[1], reverse=True)
         return similarities[:top_k]
     
@@ -81,18 +79,14 @@ class KGNode2Vec:
         if nodes_to_show is None:
             nodes_to_show = list(self.embeddings.keys())
         
-        # Get embeddings for selected nodes
         embeddings_matrix = np.array([self.embeddings[node] for node in nodes_to_show])
         
-        # Reduce to 2D using PCA
         pca = PCA(n_components=2)
         embeddings_2d = pca.fit_transform(embeddings_matrix)
         
-        # Plot
         plt.figure(figsize=(12, 8))
         plt.scatter(embeddings_2d[:, 0], embeddings_2d[:, 1], alpha=0.7)
         
-        # Add labels
         for i, node in enumerate(nodes_to_show):
             plt.annotate(node, (embeddings_2d[i, 0], embeddings_2d[i, 1]), 
                         xytext=(5, 5), textcoords='offset points', fontsize=8)
@@ -107,7 +101,6 @@ class KGNode2Vec:
         if self.embeddings is None:
             raise ValueError("Model not trained yet.")
         
-        # Convert to DataFrame for easy saving
         np.save(filepath, self.embeddings)
         print(f"Embeddings saved to {filepath}")
     
@@ -121,7 +114,6 @@ class KGNode2Vec:
         print(f"- Density: {nx.density(self.graph):.4f}")
         print(f"- Average Clustering: {nx.average_clustering(self.graph.to_undirected()):.4f}")
 
-# Example usage
 def main():
 
     nodes_path = '/Users/vir/Downloads/optimuskg_nodes.csv'
@@ -138,7 +130,6 @@ def main():
 
     KG.add_nodes_from((id, {'type': type, 'name': name, 'source': source}) for id, type, name, source in nodes)
     KG.add_edges_from((u, v, {'relation': rel}) for u, v, rel in edges)
-
 
     kg_node2vec = KGNode2Vec(dimensions=64, walk_length=30, num_walks=200, graph=KG)
     
